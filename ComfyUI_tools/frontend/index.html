@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 生图工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #a0a0a0;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .panel h2 {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #ccc;
+            font-size: 0.9em;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .style-grid .form-group {
+            margin-bottom: 0;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tab-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px;
+            border-radius: 12px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #a0a0a0;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: #fff;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .status-bar {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ef4444;
+        }
+
+        .status-dot.connected {
+            background: #10b981;
+        }
+
+        .preview-area {
+            min-height: 400px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .preview-area.has-image {
+            border: none;
+        }
+
+        .preview-placeholder {
+            color: #666;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .preview-placeholder .icon {
+            font-size: 4em;
+            margin-bottom: 16px;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 8px;
+        }
+
+        .prompt-display {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 16px;
+            font-size: 0.85em;
+            color: #a0a0a0;
+            word-break: break-all;
+        }
+
+        .prompt-display strong {
+            color: #667eea;
+        }
+
+        .chat-section {
+            margin-top: 30px;
+        }
+
+        .chat-messages {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .chat-message {
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+
+        .chat-message.user {
+            background: #667eea;
+            margin-left: 20%;
+        }
+
+        .chat-message.ai {
+            background: rgba(255, 255, 255, 0.1);
+            margin-right: 20%;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-wrapper input {
+            flex: 1;
+        }
+
+        .chat-input-wrapper button {
+            width: auto;
+            padding: 12px 24px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 8px;
+            background: #10b981;
+            color: #fff;
+            font-weight: 500;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .notification.error {
+            background: #ef4444;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 AI 生图工具</h1>
+            <p>智能图像生成</p>
+        </header>
+
+        <div class="status-bar">
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">检查连接中...</span>
+            </div>
+            <div>
+                <span id="queueCount">队列: 0</span>
+            </div>
+        </div>
+
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('image')">🖼️ 文生图</button>
+            <button class="tab-btn" onclick="switchTab('video')">🎬 文生视频</button>
+            <button class="tab-btn" onclick="switchTab('i2v')">🖼️→🎬 图生视频</button>
+        </div>
+
+        <div class="main-content">
+            <div class="left-panel" id="formContainer">
+                <div class="panel" id="imagePanel">
+                    <h2>📝 图片描述</h2>
+                    <div class="form-group">
+                        <label>想要生成什么样的图片？</label>
+                        <textarea id="promptInput" placeholder="例如：一张洋酒广告，金色酒液，水晶杯，优雅酒吧背景，专业摄影风格"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>反向提示词（不希望出现的元素，用中文描述）</label>
+                        <textarea id="negativePrompt" rows="2" placeholder="模糊、低质量、变形、变形、水印、签名">模糊、低质量、变形、水印、签名</textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label>宽度</label>
+                            <select id="width">
+                                <option value="512">512</option>
+                                <option value="768">768</option>
+                                <option value="1024" selected>1024</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>高度</label>
+                            <select id="height">
+                                <option value="512">512</option>
+                                <option value="768">768</option>
+                                <option value="1024" selected>1024</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>生成步数</label>
+                            <select id="steps">
+                                <option value="20">20 (快速)</option>
+                                <option value="30" selected>30 (平衡)</option>
+                                <option value="50">50 (高质量)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="style-grid">
+                        <div class="form-group">
+                            <label>艺术流派</label>
+                            <select id="art_movement">
+                                <option value="">无</option>
+                                <option value="印象派">印象派</option>
+                                <option value="浮世绘">浮世绘</option>
+                                <option value="立体主义">立体主义</option>
+                                <option value="波普艺术">波普艺术</option>
+                                <option value="蒸汽朋克">蒸汽朋克</option>
+                                <option value="超现实主义">超现实主义</option>
+                                <option value="包豪斯">包豪斯</option>
+                                <option value="赛博朋克">赛博朋克</option>
+                                <option value="吉卜力">吉卜力</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>材质/媒介</label>
+                            <select id="material">
+                                <option value="">无</option>
+                                <option value="水彩">水彩</option>
+                                <option value="油画">油画</option>
+                                <option value="铅笔素描">铅笔素描</option>
+                                <option value="剪纸">剪纸</option>
+                                <option value="毛毡">毛毡</option>
+                                <option value="乐高积木">乐高积木</option>
+                                <option value="数字艺术">数字艺术</option>
+                                <option value="霓虹灯">霓虹灯</option>
+                                <option value="水墨">水墨</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>光影氛围</label>
+                            <select id="lighting">
+                                <option value="">无</option>
+                                <option value="电影级布光">电影级布光</option>
+                                <option value="霓虹夜景">霓虹夜景</option>
+                                <option value="柔光日系">柔光日系</option>
+                                <option value="暗黑哥特">暗黑哥特</option>
+                                <option value="黄金时刻">黄金时刻</option>
+                                <option value="冷调光">冷调光</option>
+                                <option value="伦勃朗光">伦勃朗光</option>
+                                <option value="背光剪影">背光剪影</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>色彩配方</label>
+                            <select id="color">
+                                <option value="">无</option>
+                                <option value="莫兰迪色">莫兰迪色</option>
+                                <option value="高饱和赛博">高饱和赛博</option>
+                                <option value="黑白单色">黑白单色</option>
+                                <option value="复古胶片">复古胶片</option>
+                                <option value="赛博朋克">赛博朋克</option>
+                                <option value="马卡龙色">马卡龙色</option>
+                                <option value="重金属">重金属</option>
+                                <option value="油画暖色">油画暖色</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>视角/构图</label>
+                            <select id="composition">
+                                <option value="">无</option>
+                                <option value="鸟瞰视角">鸟瞰视角</option>
+                                <option value="微距特写">微距特写</option>
+                                <option value="广角风光">广角风光</option>
+                                <option value="鱼眼视角">鱼眼视角</option>
+                                <option value="中心构图">中心构图</option>
+                                <option value="黄金分割">黄金分割</option>
+                                <option value="对角线构图">对角线构图</option>
+                                <option value="三分法则">三分法则</option>
+                                <option value="景深虚化">景深虚化</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="useAiOptimize" checked>
+                        <label for="useAiOptimize" style="margin: 0;">使用 AI 优化提示词</label>
+                    </div>
+
+                    <button class="btn btn-primary" id="generateBtn" onclick="generateImage()">
+                        🚀 生成图片
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearAll()">
+                        🗑️ 清空
+                    </button>
+
+                    <div class="prompt-display" id="optimizedPrompt" style="display: none;">
+                        <strong>AI 优化后的提示词：</strong>
+                        <span id="promptText"></span>
+                    </div>
+                </div>
+
+                <div class="panel" id="videoPanel" style="display: none;">
+                    <h2>🎬 视频描述</h2>
+                    <div class="form-group">
+                        <label>想要生成什么样的视频？</label>
+                        <textarea id="videoPrompt" rows="5" placeholder="例如：宇航员在火星表面行走，夕阳照耀着红色沙丘，未来科技感的宇航服"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>反向提示词（不希望出现的元素）</label>
+                        <textarea id="videoNegativePrompt" rows="2" placeholder="模糊、抖动、跳帧、低质量">模糊、抖动、跳帧、低质量</textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label>画面比例</label>
+                            <select id="videoAspect">
+                                <option value="16:9">16:9 横屏</option>
+                                <option value="9:16">9:16 竖屏</option>
+                                <option value="1:1">1:1 方屏</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>视频时长</label>
+                            <select id="videoDuration">
+                                <option value="5">5秒</option>
+                                <option value="10">10秒</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>生成质量</label>
+                            <select id="videoQuality">
+                                <option value="480p">480p 快速</option>
+                                <option value="720p" selected>720p 标准</option>
+                                <option value="1080p">1080p 高清</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="useMultiAgent" checked>
+                        <label for="useMultiAgent" style="margin: 0;">使用多智能体协作（推荐）</label>
+                    </div>
+
+                    <button class="btn btn-primary" id="videoGenerateBtn" onclick="generateVideo()">
+                        🎬 生成视频
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearVideo()">
+                        🗑️ 清空
+                    </button>
+
+                    <div class="prompt-display" id="storyboardDisplay" style="display: none;">
+                        <strong>📋 分镜脚本：</strong>
+                        <div id="storyboardText"></div>
+                    </div>
+                </div>
+
+                <div class="panel" id="i2vPanel" style="display: none;">
+                    <h2>🖼️→🎬 图生视频</h2>
+                    
+                    <div class="form-group">
+                        <label>图片来源</label>
+                        <input type="text" id="i2vImageUrl" placeholder="输入图片URL">
+                    </div>
+
+                    <div class="form-group">
+                        <label>上传图片</label>
+                        <input type="file" id="i2vImageFile" accept="image/*" onchange="handleI2VImageUpload(event)">
+                    </div>
+
+                    <div class="preview-thumbnails" id="i2vPreview" style="display: none; margin-bottom: 16px;">
+                        <img id="i2vPreviewImage" style="max-width: 100%; max-height: 150px; border-radius: 8px; object-fit: contain;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>运动描述（希望图片如何变化）</label>
+                        <textarea id="i2vMotionPrompt" rows="4" placeholder="例如：风吹动头发，水波荡漾，火焰摇曳，云朵缓缓飘动"></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label>画面比例</label>
+                            <select id="i2vAspect">
+                                <option value="16:9">16:9 横屏</option>
+                                <option value="9:16">9:16 竖屏</option>
+                                <option value="1:1">1:1 方屏</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>视频时长</label>
+                            <select id="i2vDuration">
+                                <option value="5">5秒</option>
+                                <option value="10">10秒</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="i2vGenerateBtn" onclick="generateI2V()">
+                        🖼️→🎬 生成视频
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearI2V()">
+                        🗑️ 清空
+                    </button>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="panel" id="previewPanel">
+                    <h2 id="previewTitle">🖼️ 预览</h2>
+                    <div class="preview-area" id="previewArea">
+                        <div class="preview-placeholder" id="previewPlaceholder">
+                            <div class="icon">🖼️</div>
+                            <p>生成的图片将显示在这里</p>
+                        </div>
+                        <img id="imagePreview" class="preview-image" style="display: none;">
+                        <video id="videoPreview" style="display: none;" controls></video>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-section panel">
+            <h2>💬 AI 助手</h2>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message ai">
+                    你好！我是 AI 画师助手。告诉我你想生成什么图片，我可以帮你优化提示词哦！
+                </div>
+            </div>
+            <div class="chat-input-wrapper">
+                <input type="text" id="chatInput" placeholder="问我任何关于 AI 生图的问题..." onkeypress="handleChatEnter(event)">
+                <button class="btn btn-primary" onclick="sendChat()">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8199';
+        let generatedImagePath = null;
+
+        async function checkStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/status`);
+                const data = await response.json();
+
+                const dot = document.getElementById('statusDot');
+                const text = document.getElementById('statusText');
+
+                if (data.comfyui_connected) {
+                    dot.classList.add('connected');
+                    text.textContent = 'ComfyUI 已连接';
+                } else {
+                    dot.classList.remove('connected');
+                    text.textContent = 'ComfyUI 未连接';
+                }
+            } catch (e) {
+                document.getElementById('statusDot').classList.remove('connected');
+                document.getElementById('statusText').textContent = 'API 未连接';
+            }
+        }
+
+        async function generateImage() {
+            const prompt = document.getElementById('promptInput').value.trim();
+            if (!prompt) {
+                showNotification('请输入图片描述', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('generateBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span>生成中...';
+
+            try {
+                const response = await fetch(`${API_BASE}/generate`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        prompt: prompt,
+                        negative_prompt: document.getElementById('negativePrompt').value,
+                        width: parseInt(document.getElementById('width').value),
+                        height: parseInt(document.getElementById('height').value),
+                        steps: parseInt(document.getElementById('steps').value),
+                        art_movement: document.getElementById('art_movement').value,
+                        material: document.getElementById('material').value,
+                        lighting: document.getElementById('lighting').value,
+                        color: document.getElementById('color').value,
+                        composition: document.getElementById('composition').value,
+                        use_ai_optimize: document.getElementById('useAiOptimize').checked
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showNotification('图片生成成功！', 'success');
+
+                    if (data.optimized_prompt) {
+                        document.getElementById('optimizedPrompt').style.display = 'block';
+                        document.getElementById('promptText').textContent = data.optimized_prompt;
+                    }
+
+                    if (data.output_path) {
+                        showPreview(data.output_path, '', 'output');
+                    }
+                } else {
+                    showNotification(data.detail || '生成失败', 'error');
+                }
+            } catch (e) {
+                showNotification('请求失败: ' + e.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '🚀 生成图片';
+            }
+        }
+
+        async function checkHistory() {
+            try {
+                const response = await fetch(`${API_BASE}/history?limit=5`);
+                const data = await response.json();
+
+                if (data.history && data.history.length > 0) {
+                    const latest = data.history[0];
+                    if (latest.data && latest.data.outputs) {
+                        for (const nodeId in latest.data.outputs) {
+                            const output = latest.data.outputs[nodeId];
+                            if (output.images) {
+                                const imgData = output.images[0];
+                                showPreview(imgData.filename, imgData.subfolder, imgData.type);
+                                showNotification('图片生成完成！', 'success');
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (e) {
+                console.error('检查历史失败:', e);
+            }
+        }
+
+        function showPreview(filename, subfolder, type) {
+            const previewArea = document.getElementById('previewArea');
+            const placeholder = document.getElementById('previewPlaceholder');
+            const imagePreview = document.getElementById('imagePreview');
+            const videoPreview = document.getElementById('videoPreview');
+
+            let imageUrl = `${API_BASE}/output/${filename}`;
+            if (subfolder) {
+                imageUrl += `?subfolder=${subfolder}`;
+            }
+
+            placeholder.style.display = 'none';
+            videoPreview.style.display = 'none';
+            imagePreview.src = imageUrl;
+            imagePreview.style.display = 'block';
+            previewArea.classList.add('has-image');
+            generatedImagePath = filename;
+        }
+
+        async function sendChat() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('chatMessages');
+
+            messagesDiv.innerHTML += `<div class="chat-message user">${message}</div>`;
+            input.value = '';
+
+            messagesDiv.innerHTML += `<div class="chat-message ai" id="typing">思考中...</div>`;
+
+            try {
+                const response = await fetch(`${API_BASE}/chat`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({message: message})
+                });
+
+                const data = await response.json();
+                const typingEl = document.getElementById('typing');
+
+                if (data.success) {
+                    typingEl.textContent = data.response;
+                } else {
+                    typingEl.textContent = '抱歉，发生了错误：' + (data.detail || '未知错误');
+                }
+            } catch (e) {
+                const typingEl = document.getElementById('typing');
+                typingEl.textContent = '网络错误，请检查 API 是否运行';
+            }
+
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function handleChatEnter(e) {
+            if (e.key === 'Enter') {
+                sendChat();
+            }
+        }
+
+        function clearAll() {
+            document.getElementById('promptInput').value = '';
+            document.getElementById('negativePrompt').value = '模糊、低质量、变形、水印、签名';
+            document.getElementById('optimizedPrompt').style.display = 'none';
+
+            const previewArea = document.getElementById('previewArea');
+            previewArea.classList.remove('has-image');
+            previewArea.innerHTML = `
+                <div class="preview-placeholder" id="previewPlaceholder">
+                    <div class="icon">🖼️</div>
+                    <p>生成的图片将显示在这里</p>
+                </div>
+            `;
+        }
+
+        function clearVideo() {
+            document.getElementById('videoPrompt').value = '';
+            document.getElementById('storyboardDisplay').style.display = 'none';
+
+            const previewArea = document.getElementById('previewArea');
+            previewArea.classList.remove('has-image');
+            document.getElementById('videoPreview').style.display = 'none';
+            document.getElementById('previewPlaceholder').style.display = 'flex';
+        }
+
+        function switchTab(tab) {
+            const imagePanel = document.getElementById('imagePanel');
+            const videoPanel = document.getElementById('videoPanel');
+            const i2vPanel = document.getElementById('i2vPanel');
+            const tabs = document.querySelectorAll('.tab-btn');
+
+            tabs.forEach(t => t.classList.remove('active'));
+
+            if (tab === 'image') {
+                imagePanel.style.display = 'block';
+                videoPanel.style.display = 'none';
+                i2vPanel.style.display = 'none';
+                tabs[0].classList.add('active');
+                document.getElementById('previewTitle').textContent = '🖼️ 预览';
+            } else if (tab === 'video') {
+                imagePanel.style.display = 'none';
+                videoPanel.style.display = 'block';
+                i2vPanel.style.display = 'none';
+                tabs[1].classList.add('active');
+                document.getElementById('previewTitle').textContent = '🎬 视频预览';
+            } else if (tab === 'i2v') {
+                imagePanel.style.display = 'none';
+                videoPanel.style.display = 'none';
+                i2vPanel.style.display = 'block';
+                tabs[2].classList.add('active');
+                document.getElementById('previewTitle').textContent = '🖼️→🎬 图生视频';
+            }
+        }
+
+        async function generateVideo() {
+            const prompt = document.getElementById('videoPrompt').value.trim();
+            if (!prompt) {
+                showNotification('请输入视频描述', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('videoGenerateBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span>生成中...';
+
+            try {
+                console.log('发送视频请求到:', `${API_BASE}/video/generate`);
+                const response = await fetch(`${API_BASE}/video/generate`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        prompt: prompt,
+                        aspect_ratio: document.getElementById('videoAspect').value,
+                        duration: parseInt(document.getElementById('videoDuration').value)
+                    })
+                });
+
+                console.log('视频响应状态:', response.status);
+                const text = await response.text();
+                console.log('视频响应内容:', text);
+
+                if (!response.ok) {
+                    showNotification(`请求失败 (${response.status}): ${text}`, 'error');
+                    return;
+                }
+
+                const data = JSON.parse(text);
+
+                if (data.success) {
+                    showNotification('视频生成成功！', 'success');
+
+                    if (data.storyboard) {
+                        const storyboardHtml = `
+                            <p><strong>标题：</strong>${data.storyboard.title}</p>
+                            ${data.storyboard.shots.map(shot => `
+                                <p><strong>Shot ${shot.shot_id}：</strong>${shot.description} (${shot.duration}s)</p>
+                            `).join('')}
+                        `;
+                        document.getElementById('storyboardDisplay').style.display = 'block';
+                        document.getElementById('storyboardText').innerHTML = storyboardHtml;
+                    }
+
+                    if (data.video_url) {
+                        document.getElementById('previewPlaceholder').style.display = 'none';
+                        const videoPreview = document.getElementById('videoPreview');
+                        videoPreview.src = data.video_url;
+                        videoPreview.style.display = 'block';
+                    }
+                } else {
+                    showNotification(data.error || '视频生成失败', 'error');
+                }
+            } catch (e) {
+                showNotification('网络错误: ' + e.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '🎬 生成视频';
+            }
+        }
+
+        function clearI2V() {
+            document.getElementById('i2vImageUrl').value = '';
+            document.getElementById('i2vMotionPrompt').value = '';
+            document.getElementById('i2vPreview').style.display = 'none';
+            document.getElementById('i2vImageFile').value = '';
+        }
+
+        function handleI2VImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('i2vImageUrl').value = e.target.result;
+                    document.getElementById('i2vPreview').style.display = 'block';
+                    document.getElementById('i2vPreviewImage').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function generateI2V() {
+            const imageUrl = document.getElementById('i2vImageUrl').value.trim();
+            if (!imageUrl) {
+                showNotification('请输入或上传图片', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('i2vGenerateBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span>生成中...';
+
+            try {
+                console.log('发送 I2V 请求到:', `${API_BASE}/video/i2v`);
+                const response = await fetch(`${API_BASE}/video/i2v`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        image_url: imageUrl,
+                        motion_prompt: document.getElementById('i2vMotionPrompt').value,
+                        aspect_ratio: document.getElementById('i2vAspect').value,
+                        duration: parseInt(document.getElementById('i2vDuration').value)
+                    })
+                });
+
+                console.log('I2V 响应状态:', response.status);
+                const text = await response.text();
+                console.log('I2V 响应内容:', text);
+
+                if (!response.ok) {
+                    showNotification(`请求失败 (${response.status}): ${text}`, 'error');
+                    return;
+                }
+
+                const data = JSON.parse(text);
+
+                if (data.success) {
+                    showNotification('视频生成成功！', 'success');
+
+                    if (data.video_url) {
+                        document.getElementById('previewPlaceholder').style.display = 'none';
+                        const videoPreview = document.getElementById('videoPreview');
+                        videoPreview.src = data.video_url;
+                        videoPreview.style.display = 'block';
+                    }
+                } else {
+                    showNotification(data.error || '视频生成失败', 'error');
+                }
+            } catch (e) {
+                console.error('I2V 错误:', e);
+                showNotification('网络错误: ' + e.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '🖼️→🎬 生成视频';
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+
+            const notification = document.createElement('div');
+            notification.className = 'notification' + (type === 'error' ? ' error' : '');
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        setInterval(checkStatus, 10000);
+        checkStatus();
+    </script>
+</body>
+</html>

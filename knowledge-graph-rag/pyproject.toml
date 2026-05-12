@@ -1,0 +1,14 @@
+[project]
+name = "knowledge-graph-rag"
+version = "0.1.0"
+description = "Knowledge Graph Enhanced RAG System - LightRAG + DB-GPT Fusion"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.2.14",
+    "langchain-deepseek>=1.0.1",
+    "openai>=2.30.0",
+    "python-dotenv>=1.2.2",
+    "chromadb>=0.4.22",
+    "networkx>=3.2.1",
+    "nltk>=3.8.1",
+]

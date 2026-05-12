@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RXXX | 微醺洋酒 AI</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header>
+        <h1>RXXX</h1>
+        <p>🍸 微醺一下，灵感就来</p>
+    </header>
+
+    <main>
+        <section class="chat-section">
+            <div class="chat-header">
+                <h2>🎯 AI 广告创作助手</h2>
+                <span class="status">在线</span>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="avatar">🤖</div>
+                        <div class="message-content">
+                            <p>嗨！我是 RXXX 的 AI 广告创作助手 🎉</p>
+                            <p>我可以帮你：</p>
+                            <ul>
+                                <li>🔥 设计超燃的洋酒广告文案</li>
+                                <li>🎨 打造年轻人喜欢的潮流风格</li>
+                                <li>📱 策划社交媒体营销内容</li>
+                                <li>🎉 生成派对/节日活动方案</li>
+                            </ul>
+                            <p><strong>说出你的需求，我来搞定！</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <textarea id="chatInput" placeholder="输入你的想法，比如：帮我设计一款适合派对场景的洋酒广告..." rows="2"></textarea>
+                    <button id="sendBtn">发送</button>
+                </div>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="card">
+                <h3>📊 知识库</h3>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">广告模板</span>
+                        <span class="stat-value" id="templatesCount">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">品牌案例</span>
+                        <span class="stat-value" id="casesCount">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔥 快捷功能</h3>
+                <div class="quick-actions">
+                    <button onclick="quickSearch('派对洋酒文案')">派对文案</button>
+                    <button onclick="quickSearch('夜店酒吧营销')">酒吧营销</button>
+                    <button onclick="quickSearch('节日促销方案')">节日活动</button>
+                    <button onclick="quickSearch('年轻人送礼')">送礼场景</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>✨ 生成工具</h3>
+                <div class="tool-buttons">
+                    <button class="btn-tool" onclick="showAdCopyGenerator()">
+                        📝 生成广告文案
+                    </button>
+                    <button class="btn-tool" onclick="showSloganGenerator()">
+                        ✍️ 生成广告标语
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🍸 产品类型</h3>
+                <div class="template-list">
+                    <div class="template-item" onclick="quickSearch('伏特加派对场景')">
+                        <span>⚡</span> 伏特加
+                    </div>
+                    <div class="template-item" onclick="quickSearch('朗姆酒加勒比风情')">
+                        <span>🏝️</span> 朗姆酒
+                    </div>
+                    <div class="template-item" onclick="quickSearch('金酒鸡尾酒')">
+                        <span>🌿</span> 金酒
+                    </div>
+                    <div class="template-item" onclick="quickSearch('龙舌兰墨西哥')">
+                        <span>🌵</span> 龙舌兰
+                    </div>
+                    <div class="template-item" onclick="quickSearch('威士忌Highball')">
+                        <span>🥃</span> 威士忌
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💡 热门场景</h3>
+                <div class="faq-list">
+                    <div class="faq-item" onclick="quickSearch('抖音短视频广告')">
+                        短视频广告怎么写？
+                    </div>
+                    <div class="faq-item" onclick="quickSearch('小红书种草文案')">
+                        小红书种草文案
+                    </div>
+                    <div class="faq-item" onclick="quickSearch('酒吧促销活动')">
+                        酒吧促销方案
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

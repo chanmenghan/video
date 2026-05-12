@@ -1,0 +1,15 @@
+[project]
+name = "langgraph-learning"
+version = "0.1.0"
+description = "LangGraph 学习项目"
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain>=1.2.14",
+    "langchain-deepseek>=1.0.1",
+    "python-dotenv>=1.2.2",
+    "requests>=2.32.0",
+]
+
+[tool.uv]
+dev-dependencies = []

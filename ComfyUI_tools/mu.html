@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>木雅轩 · AI视频生产全流程报告</title>
+    <!-- 引入Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- 引入Mermaid.js用于流程图 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f2eb;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #2c2418;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #fffef7;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 2rem 2rem 3rem;
+        }
+
+        /* 装饰头 */
+        .brand-header {
+            border-bottom: 2px solid #e0cfb3;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+        .title-section h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8b5a2b, #c28a4e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .title-section p {
+            color: #7a6a5a;
+            margin-top: 0.3rem;
+            font-weight: 500;
+        }
+        .brand-badge {
+            background: #f3ede5;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #8b5a2b;
+            font-size: 0.9rem;
+        }
+        .brand-badge i {
+            margin-right: 6px;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem;
+            padding-left: 0.75rem;
+            border-left: 5px solid #c28a4e;
+            color: #3c2a1f;
+        }
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.2rem 0 0.6rem;
+            color: #5c3e22;
+        }
+        h4 {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 1rem 0 0.4rem;
+            color: #7a5a3a;
+        }
+        .step-card {
+            background: #fefaf5;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            margin: 1.2rem 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            border: 1px solid #efe0d0;
+            transition: all 0.2s;
+        }
+        .step-card:hover {
+            border-color: #dcbf9b;
+            background: #fffbf7;
+        }
+        .badge-step {
+            display: inline-block;
+            background: #e7d9cb;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.6rem;
+            color: #5d3f1f;
+        }
+        .code-block {
+            background: #1e2a2e;
+            color: #e9f0e6;
+            padding: 0.8rem 1rem;
+            border-radius: 16px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 1rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0;
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        th {
+            background-color: #efe3d4;
+            color: #3c2a1f;
+            font-weight: 600;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        td {
+            border-bottom: 1px solid #ece1d4;
+            padding: 10px 12px;
+            vertical-align: top;
+        }
+        .file-tree {
+            background: #f7f2ea;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin: 1rem 0;
+        }
+        .flex-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0.6rem 0;
+        }
+        .tool-tag {
+            background: #eae1d4;
+            border-radius: 30px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #4a3b2c;
+        }
+        .mermaid {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            border: 1px solid #eedfcb;
+        }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2d5c5;
+            text-align: center;
+            color: #a28f78;
+            font-size: 0.8rem;
+        }
+        i.fa, i.far {
+            margin-right: 6px;
+            color: #b87c3a;
+        }
+        @media (max-width: 680px) {
+            .container {
+                padding: 1.2rem;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="brand-header">
+        <div class="title-section">
+            <h1>木雅轩 · AI辅助视频生产全流程</h1>
+            <p><i class="fas fa-chalkboard-user"></i> 基于 Hermes Agent 的智能视频工作流 | 实拍为主 · AI增强 · 风格统一</p>
+        </div>
+        <div class="brand-badge">
+            <i class="fas fa-tree"></i> 木雅轩 · 实木匠心
+        </div>
+    </div>
+
+    <!-- 概述 -->
+    <div class="step-card" style="background:#faf5ea;">
+        <i class="fas fa-bullseye" style="font-size:1.4rem; color:#c28a4e;"></i>
+        <h3 style="margin-top: 0.2rem;">项目目标</h3>
+        <p>利用 <strong>Hermes Agent</strong> 的自我进化与自动化能力，构建一套完整视频生产线：从市场数据采集、脚本库构建、本地实拍素材智能匹配，到调用阿里云通义万相生成辅助背景，最终辅助FFmpeg合成带配音的品牌视频。<br>
+        🎯 <strong>核心原则</strong>：以本地实拍素材为主保证真实性，AI辅助过渡/氛围片段提升表现力，实现“一键生成木雅轩风格视频”。</p>
+    </div>
+
+    <!-- 整体架构流程图 (Mermaid) -->
+    <h2><i class="fas fa-diagram-project"></i> 整体架构流程图</h2>
+    <div class="mermaid">
+        graph TD
+        A[第一步：数据采集与分析] --> B[第二步：剧本库构建与生成]
+        B --> C[第三步：素材准备与管理]
+        C --> D[第四步：脚本分析与素材匹配]
+        D --> E[第五步：AI辅助内容生成]
+        E --> F[第六步：视频合成与配音]
+        F --> G[第七步：持续迭代与优化]
+
+        subgraph C [素材准备]
+            C1[本地实拍视频库]
+            C2[AI生成背景图片]
+        end
+
+        subgraph E [AI辅助]
+            E1[通义万相 wan2.7-t2i]
+            E2[FFmpeg 图片转视频]
+        end
+
+        subgraph F [合成]
+            F1[TTS配音]
+            F2[FFmpeg拼接+混音]
+        end
+    </div>
+
+    <!-- ========= 分步拆解 ========= -->
+    <h2><i class="fas fa-list-ol"></i> 分步详细拆解</h2>
+
+    <!-- 第一步 -->
+    <div class="step-card">
+        <span class="badge-step">STEP 01 · 数据采集与分析</span>
+        <h3>📊 知己知彼 · 市场洞察</h3>
+        <p><strong>技能名称：</strong> <code>muyuxuan-data-collection</code> · 网页数据采集 + 结构化存储</p>
+        <ul>
+            <li>✅ 使用浏览器自动化工具定期访问抖音、小红书，搜集“木雅轩”品牌评论、视频标题、互动数据。</li>
+            <li>✅ 监测实木家具/案板类竞品爆款结构、文案风格，生成竞品分析报告。</li>
+            <li>✅ 采集热门关键词（实木案板、厨房好物等），洞察市场趋势。</li>
+            <li>✅ 数据存储为JSON/Markdown，支持定时触发（每周一凌晨增量更新）。</li>
+        </ul>
+        <div class="flex-badges"><span class="tool-tag"><i class="fab fa-chrome"></i> browser_navigate</span><span class="tool-tag"><i class="fas fa-database"></i> 结构化存储</span><span class="tool-tag"><i class="fas fa-chart-line"></i> 竞品分析</span></div>
+    </div>
+
+    <!-- 第二步 -->
+    <div class="step-card">
+        <span class="badge-step">STEP 02 · 剧本库构建与生成</span>
+        <h3>📜 自进化剧本库 · 风格复刻</h3>
+        <p><strong>技能名称：</strong> <code>muyuxuan-script-library</code> · 自我学习闭环</p>
+        <ul>
+            <li>📁 创建 <code>muyuxuan_scripts/</code> 文件夹，存放历史成功视频脚本。</li>
+            <li>🔄 利用社媒助手/开源工具（MediaCrawler）抓取“木雅轩官方旗舰店”抖音账号已发布视频文案。</li>
+            <li>🧠 Hermes Agent 自动拆解脚本结构，提炼爆款模式（痛点引入+知识科普+产品展示）。</li>
+            <li>✍️ 新主题生成：输入“实木案板保养秘诀”，自动调用合适结构生成完整脚本，并支持抖音/小红书语气改写。</li>
+        </ul>
+        <div class="code-block">剧本库知识库文件: script_library.json<br>示例结构: {"patterns": ["痛点引入+知识科普+产品展示"], "templates": [...]}</div>
+    </div>
+
+    <!-- 第三步 -->
+    <div class="step-card">
+        <span class="badge-step">STEP 03 · 素材准备与管理</span>
+        <h3>🗂️ 实拍素材索引 · 标签化管理</h3>
+        <p><strong>技能名称：</strong> <code>muyuxuan-real-asset-indexer</code> · 元数据提取+标签</p>
+        <ul>
+            <li>📂 创建 <code>muyuxuan_real_videos/</code> 目录，存放所有本地实拍MP4素材。</li>
+            <li>🔍 使用 <code>ffprobe</code> 扫描视频时长、分辨率、帧率等信息，生成 <code>videos_index.json</code> 索引文件。</li>
+            <li>🏷️ 支持用户手动添加标签（例如“案板保养,擦拭,特写”）提升匹配精度。</li>
+        </ul>
+    </div>
+
+    <!-- 第四步 -->
+    <div class="step-card">
+        <span class="badge-step">STEP 04 · 脚本分析与素材匹配</span>
+        <h3>🎯 智能匹配 · 相关性评分</h3>
+        <p><strong>技能名称：</strong> <code>muyuxuan-script-matcher</code> · NLP关键词提取</p>
+        <ul>
+            <li>🔑 接收脚本主题，提取核心动作/物体关键词（保养→擦拭、上油、木纹）。</li>
+            <li>📊 与素材索引中的文件名、标签进行相关性打分，返回得分最高的前3-5个候选片段。</li>
+            <li>✏️ 提供手动调整顺序功能，确保叙事逻辑符合预期。</li>
+        </ul>
+        <p><em>输出：按顺序排列的实拍视频片段路径列表</em></p>
+    </div>
+
+    <!-- 第五步 AI辅助 -->
+    <div class="step-card">
+        <span class="badge-step">STEP 05 · AI辅助内容生成（过渡/背景）</span>
+        <h3>🖼️ 通义万相 + FFmpeg · 氛围增强</h3>
+        <p><strong>技能名称：</strong> <code>muyuxuan-tongyi-image-gen</code> · 调用阿里云API生成背景图→转视频片段</p>
+        <ul>
+            <li>🔐 环境变量 <code>DASHSCOPE_API_KEY</code> 配置（已提供示例Key，注意安全保管）。</li>
+            <li>🤖 接收脚本场景描述，自动构建提示词（“实木家具摄影，温馨自然光，干净背景，木雅轩风格”）。</li>
+            <li>⚡ 调用最新模型 <strong>wan2.7-t2i</strong>（同步API），生成1280*720背景图片。</li>
+            <li>🎬 使用FFmpeg将图片转为3秒短视频片段（<code>-loop 1 -t 3</code>），存入 <code>muyuxuan_materials/generated_bgs/</code>。</li>
+        </ul>
+        <div class="code-block">API请求示例 (wan2.7-t2i):<br>POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation<br>Header: Authorization: Bearer $DASHSCOPE_API_KEY<br>Body: {"model":"wan2.7-t2i","input":{"messages":[{"role":"user","content":[{"text":"实木案板阳光特写，木纹细腻"}]}]},"parameters":{"size":"1280*720"}}</div>
+        <div class="flex-badges"><span class="tool-tag"><i class="fas fa-cloud"></i> 阿里云通义万相</span><span class="tool-tag"><i class="fas fa-film"></i> FFmpeg</span><span class="tool-tag"><i class="fas fa-magic"></i> 背景生成</span></div>
+    </div>
+
+    <!-- 第六步 合成 -->
+    <div class="step-card">
+        <span class="badge-step">STEP 06 · 视频合成与配音</span>
+        <h3>🎞️ 拼接 · TTS配音 · 混流输出</h3>
+        <p><strong>技能名称：</strong> <code>muyuxuan-video-composer</code> · FFmpeg + 内置TTS</p>
+        <ul>
+            <li>📜 输入完整脚本、实拍片段路径列表（顺序）、AI辅助片段列表。</li>
+            <li>🗣️ 调用Hermes Agent内置TTS（或阿里云TTS）生成配音MP3。</li>
+            <li>✂️ 创建concat列表，按实拍优先+AI片段穿插顺序拼接视频（无损copy）。</li>
+            <li>⏱️ 时长对齐：视频长则循环/静音补齐；音频长则微调视频播放速度（保持语义）。</li>
+            <li>🎧 最终混合音视频：<code>ffmpeg -i temp_video.mp4 -i voice.mp3 -c:v copy -c:a aac -shortest final.mp4</code></li>
+            <li>💾 保存至 <code>muyuxuan_materials/final_videos/</code>，命名规则“脚本主题_时间戳.mp4”。</li>
+        </ul>
+    </div>
+
+    <!-- 第七步 迭代 -->
+    <div class="step-card">
+        <span class="badge-step">STEP 07 · 持续迭代与自进化</span>
+        <h3>🔄 飞轮效应 · Hermes 技能自打包</h3>
+        <p>每次完整流程执行后，Hermes Agent 可将整个任务链封装为一个“复合技能”，下次只需一句“生成一条木雅轩案板保养视频”即可自动完成数据采集→匹配→生成→合成全部流程。同时结合播放量、互动数据反向优化剧本库权重与匹配算法，实现越用越聪明。</p>
+        <p><i class="fas fa-chart-simple"></i> <strong>反馈闭环：</strong> 视频发布后的数据通过定时任务回传，优化关键词库与片段选择策略。</p>
+    </div>
+
+    <!-- 工具链表格 -->
+    <h2><i class="fas fa-tools"></i> 关键技术依赖与工具链</h2>
+    <table>
+        <thead>
+            <tr><th>环节</th><th>工具/服务</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>数据采集</td><td>browser_navigate / browser_snapshot</td><td>浏览器自动化，抓取抖音/小红书公开数据</td></tr>
+            <tr><td>脚本库构建</td><td>内置NLP + 文本分析</td><td>自动拆解脚本结构并归纳爆款模式</td></tr>
+            <tr><td>素材索引</td><td>ffprobe (FFmpeg)</td><td>提取视频元数据(时长/分辨率/编码)</td></tr>
+            <tr><td>素材匹配</td><td>关键词+自定义标签评分</td><td>轻量级相关性算法</td></tr>
+            <tr><td>AI生图</td><td>阿里云通义万相 wan2.7-t2i</td><td>同步API，生成1280*720背景/氛围图</td></tr>
+            <tr><td>图片转视频</td><td>FFmpeg</td><td>循环帧生成短视频片段(默认3秒)</td></tr>
+            <tr><td>视频拼接</td><td>FFmpeg concat demuxer</td><td>无损拼接多个片段</td></tr>
+            <tr><td>语音合成</td><td>Hermes内置TTS / 阿里云TTS</td><td>自然旁白生成</td></tr>
+            <tr><td>音视频混合</td><td>FFmpeg</td><td>混流并同步时长</td></tr>
+            <tr><td>环境变量</td><td>DASHSCOPE_API_KEY</td><td>阿里云百炼密钥（用户自行配置）</td></tr>
+        </tbody>
+    </table>
+
+    <!-- 数据流与文件结构 -->
+    <h2><i class="fas fa-folder-tree"></i> 文件结构与数据流</h2>
+    <div class="file-tree">
+        📁 项目根目录/<br>
+        ├── 📁 muyuxuan_real_videos/          # 用户本地实拍素材（手动放入）<br>
+        │   ├── clip_01.mp4<br>
+        │   └── clip_02.mp4<br>
+        ├── 📁 muyuxuan_scripts/              # 历史脚本库<br>
+        │   ├── 2025_广告脚本.txt<br>
+        │   └── 保养系列.txt<br>
+        ├── 📁 muyuxuan_materials/<br>
+        │   ├── 📁 generated_bgs/             # AI生成的背景图片+转视频片段<br>
+        │   ├── 📁 final_videos/              # 最终输出视频<br>
+        │   └── 📁 temp/                      # 临时文件（自动清理）<br>
+        ├── 📄 videos_index.json              # 素材索引（含元数据与标签）<br>
+        ├── 📄 script_library.json            # 结构化剧本库<br>
+        └── 🔐 .env (DASHSCOPE_API_KEY=xxx)<br>
+    </div>
+
+    <!-- 执行顺序 -->
+    <h2><i class="fas fa-play-circle"></i> 标准执行顺序（用户操作）</h2>
+    <div class="step-card" style="background: #f6f2ea;">
+        <ol style="margin-left: 1.2rem;">
+            <li><strong>准备环境</strong>：安装FFmpeg，配置环境变量 <code>DASHSCOPE_API_KEY</code>，创建素材文件夹并放入实拍视频。</li>
+            <li><strong>运行数据采集技能</strong>（可选，用于市场分析）：<code>muyuxuan-data-collection</code></li>
+            <li><strong>构建剧本库</strong>：<code>muyuxuan-script-library</code> （提供历史脚本或自动抓取）</li>
+            <li><strong>建立素材索引</strong>：<code>muyuxuan-real-asset-indexer</code> （扫描本地视频并生成索引）</li>
+            <li><strong>提供脚本主题</strong>（例如：“实木案板保养秘诀”）</li>
+            <li><strong>素材匹配</strong>：<code>muyuxuan-script-matcher</code> → 获取排序后的实拍片段列表</li>
+            <li><strong>AI辅助生成过渡片段</strong>：<code>muyuxuan-tongyi-image-gen</code> （根据场景描述生成背景视频）</li>
+            <li><strong>最终合成</strong>：<code>muyuxuan-video-composer</code> （拼接+配音+混流）</li>
+            <li><strong>成品输出</strong>：在 <code>final_videos/</code> 目录查看最终MP4视频。</li>
+        </ol>
+        <p>💡 完成一次全流程后，Hermes Agent 可自动打包为复合技能，后续只需一句话即可全自动执行。</p>
+    </div>
+
+    <!-- 风险与注意事项 -->
+    <h2><i class="fas fa-shield-alt"></i> 风险与注意事项</h2>
+    <div class="flex-badges" style="margin-bottom: 0.5rem;">
+        <span class="tool-tag"><i class="fas fa-key"></i> API密钥安全</span>
+        <span class="tool-tag"><i class="fas fa-film"></i> FFmpeg依赖</span>
+        <span class="tool-tag"><i class="fas fa-tags"></i> 匹配精度</span>
+        <span class="tool-tag"><i class="fas fa-dollar-sign"></i> 通义万相调用成本</span>
+        <span class="tool-tag"><i class="fas fa-clock"></i> 时长对齐策略</span>
+    </div>
+    <ul>
+        <li>🔐 <strong>API密钥</strong>：切勿硬编码，务必使用环境变量；示例Key仅供测试，生产请轮换。</li>
+        <li>⚙️ <strong>FFmpeg</strong>：所有视频处理依赖FFmpeg，确保系统PATH中包含<code>ffmpeg</code>和<code>ffprobe</code>。</li>
+        <li>🎯 <strong>素材匹配</strong>：初期需手动添加标签辅助，随着数据积累会逐渐精准。</li>
+        <li>💰 <strong>通义万相成本</strong>：新用户有免费额度（通常500张图/90天），超出后按张计费，建议监控用量。</li>
+        <li>🎞️ <strong>时长对齐</strong>：若音频远长于视频，可考虑插入静态过渡或重复片段，避免过度变速影响观感。</li>
+    </ul>
+
+    <!-- 总结与展望 -->
+    <h2><i class="fas fa-chart-line"></i> 总结与下一步建议</h2>
+    <div class="step-card" style="background: #e9dfd1;">
+        <p>✅ 本流程整合了 Hermes Agent 的<strong>自进化、跨会话记忆、多工具调用</strong>三大优势，将“木雅轩”视频制作从灵感驱动转变为数据与自动化驱动。从市场数据采集到最终成片，共分解为7个模块化技能，既可单独调试，又能串联为全自动流水线。<br>
+        🚀 <strong>下一步建议</strong>：使用2~3个实拍片段和简单脚本验证每个技能，确认无误后逐步丰富素材库与剧本库；后续可接入视频发布后的数据反馈，让Agent根据播放量/完播率自动调整脚本结构与匹配权重，形成真正的智能增长飞轮。</p>
+        <p style="margin-top: 0.8rem;"><i class="fas fa-robot"></i> <strong>Hermes Agent 角色</strong>：不仅是执行者，更是持续进化的数字合伙人——每一次视频制作都会沉淀为新的技能与记忆，让木雅轩的品牌内容资产越用越厚。</p>
+    </div>
+
+    <footer>
+        <i class="far fa-copyright"></i> 木雅轩 · AI视频生产全流程报告  |  基于 Hermes Agent 构建  |  数据驱动 · 实景为先
+    </footer>
+</div>
+
+<script>
+    mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { background: '#ffffff', primaryColor: '#c28a4e', lineColor: '#8b5a2b' } });
+</script>
+</body>
+</html>

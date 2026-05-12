@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金融量化 RAG 系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏦 金融量化 RAG 系统</h1>
+            <p class="subtitle">基于 DeepSeek Agent 的智能金融分析</p>
+        </header>
+
+        <main>
+            <div class="chat-section">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="avatar">🤖</div>
+                            <div class="message-content">
+                                <p>你好！我是金融大师，请问有什么可以帮你的？</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chatInput" placeholder="输入你的问题..." autocomplete="off">
+                        <button id="sendBtn">发送</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="panel">
+                    <h3>📊 数据管理</h3>
+                    <div class="panel-content">
+                        <div class="input-group">
+                            <input type="text" id="stockSymbol" placeholder="股票代码，如 600519">
+                            <button onclick="addStock()">添加股票</button>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="newsSymbol" placeholder="股票代码">
+                            <input type="number" id="newsDays" value="7" style="width: 60px;">
+                            <button onclick="addNews()">添加新闻</button>
+                        </div>
+                        <button class="full-width" onclick="addMacro()">📈 添加宏观数据</button>
+                        <div class="stats">
+                            <span>知识库文档: </span>
+                            <span id="docCount">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>🔍 快速查询</h3>
+                    <div class="panel-content">
+                        <div class="input-group">
+                            <input type="text" id="searchKeyword" placeholder="搜索股票">
+                            <button onclick="searchStock()">搜索</button>
+                        </div>
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>📋 快捷功能</h3>
+                    <div class="panel-content">
+                        <button class="full-width" onclick="quickAction('市场情绪')">🌡️ 市场情绪</button>
+                        <button class="full-width" onclick="quickAction('宏观数据')">📊 宏观数据</button>
+                        <button class="full-width" onclick="quickAction('帮我分析大盘')">📈 大盘分析</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

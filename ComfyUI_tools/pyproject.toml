@@ -1,0 +1,18 @@
+[project]
+name = "comfyui-tools"
+version = "0.1.0"
+description = "ComfyUI Workflow Builder, Model Manager, LoRA & ControlNet Tools + AI Image Generation"
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.31.0",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.1",
+    "httpx>=0.26.0",
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+    "pydantic>=2.0",
+    "langchain>=0.1.0",
+    "langchain-deepseek>=0.1.0",
+    "langchain-core>=0.1.0",
+    "dashscope>=1.20.0",
+]
